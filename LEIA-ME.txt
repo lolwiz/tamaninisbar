@@ -1,0 +1,15 @@
+TAMANINI’S BAR v1.1 - SOMENTE GITHUB
+
+1. Crie repositório público tamaninisbar para o GitHub Pages.
+2. Crie repositório PRIVADO tamanini-dados com branch main e README inicial.
+3. Crie token fine-grained GitHub limitado ao repositório privado tamanini-dados, com Contents Read and write.
+4. Publique no repositório público APENAS index.html, logo.png, sw.js, manifest.webmanifest.
+5. Ative GitHub Pages: Settings > Pages > Deploy from branch > main > /(root).
+6. Abra o site no PC e celular. Na tela de login, informe usuário GitHub (proprietário), nome do repositório privado e token. Use ADM ou Mercearia com as senhas iniciais informadas anteriormente.
+7. No primeiro login, o aplicativo cria tamanini-dados.json no repositório privado. Faça o primeiro acesso apenas com uma sessão, depois entre no outro aparelho.
+8. Troque as senhas em Configurações. O ADM pode redefinir a senha da Mercearia.
+9. A sincronização consulta o JSON do repositório privado a cada 30 segundos e após alterações; conflitos de edição são detectados pela revisão SHA do GitHub.
+
+ATENÇÃO SEGURANÇA: este é um aplicativo 100% estático. A tela de login NÃO é autenticação segura de servidor: quem possuir o token GitHub poderá ler e modificar todos os dados, independentemente do perfil ADM/Mercearia. Os dois perfis são controles de interface, não permissões verificadas pelo GitHub. Nunca coloque o token em arquivos públicos. O token fica apenas em memória até fechar/recarregar a página, exigindo nova entrada. Proteja o repositório privado, use token restrito e revogue-o se houver suspeita de exposição. Para separação de permissões real, será necessário um backend. O GitHub não é banco transacional; faça backups regulares. Teste antes de uso real.
+
+VERSAO 1.1: a tela inicial mostra usuario e senha; apos continuar, a segunda tela solicita token e repositorio. A verificacao real da senha so acontece na segunda etapa, porque o arquivo de usuarios esta no repositorio privado. O token permanece em memoria, nao e publicado.
